@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: auth_db
+    ports:
+      - "5432:5432"
+
+  mailserver:
+    image: dockage/mailcatcher
+    restart: on-failure
+    ports:
+      - "1025:1025"
+      - "1080:1080"
